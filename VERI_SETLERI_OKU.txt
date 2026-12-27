@@ -1,0 +1,34 @@
+SINIR KAPISI PROJESI - DENEY VERI SETLERI
+=========================================
+Bu CSV dosyalarini sinir_kapisi.c (veya derlenmis .exe) ile AYNI klasore koyun.
+
+Dosyalar (her boyut icin bir tir ve bir yuk dosyasi):
+  tirlar_100.csv    yukler_100.csv
+  tirlar_1000.csv   yukler_1000.csv
+  tirlar_5000.csv   yukler_5000.csv
+  tirlar_10000.csv  yukler_10000.csv
+  tirlar_50000.csv  yukler_50000.csv
+
+Ayrac: noktali virgul (;). Ilk satir basliktir.
+
+tirlar_N.csv sutunlari
+  id            : tir kimligi (1..N, dosyada karisik sirada)
+  plaka         : benzersiz plaka (or. 34 ABC 127)
+  varis_dk      : varis zamani, dakika (0 = 1. gun 00:00)
+  oncelik       : gumruk oncelik puani (1-100)
+  islem_dk      : gumruk islem suresi, dakika (5-60)
+  maliyet_tl_dk : dakika basina bekleme maliyeti, TL (1-100)
+  peron_bas_dk  : peron/rampa talep baslangici, dakika (varis + 0..30)
+  peron_bit_dk  : peron/rampa talep bitisi, dakika (baslangic + 15..90)
+
+yukler_N.csv sutunlari
+  id            : yuk/konteyner kimligi
+  agirlik_10kg  : agirlik, 10 kg birimiyle (5-400 -> 50 kg ile 4 ton arasi)
+  deger         : ekonomik deger / oncelik puani
+                  (agirlik x 3..12 + 0..300 ; yuklerin ~%5'i "acil", degeri 2 kat)
+
+Kullanim
+  - Menu 11 : istenen boyuttaki seti aktif veri seti olarak yukler.
+  - Menu 9  : tam deney bu dosyalari otomatik okur (yoksa ayni veriyi uretir).
+  - Menu 10 -> 2 : dosyalar silinirse ayni setleri yeniden uretir
+                   (tohum 2026 + N, her seferinde birebir ayni veri).
